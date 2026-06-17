@@ -46,6 +46,32 @@ In Claude Cowork or Claude Code, the skills are available after installing the p
 - *"Set up titles and publish these videos"* → triggers `youtube-publish`
 - *"Generate thumbnails for the videos I just uploaded"* → triggers `youtube-thumbnails`
 
+## Cross-harness distribution and Telvine
+
+This plugin is the installable product. Claude Cowork, Claude Code, and Codex
+are install surfaces for the same underlying `skills/` directory. This PR adds
+Codex metadata in `.codex-plugin/plugin.json` without changing the Claude
+plugin shape.
+
+To inspect and publish the workflow with [Telvine](https://telvine.com):
+
+```bash
+npm i -g telvine
+telvine login
+telvine publish ./skills/zoom-to-youtube --skill-id skl_yourworkflow --dry-run
+```
+
+Human review scenarios live under `evals/youtube-workflow/`. Use them to compare
+agent outputs before publishing workflow changes. When the plugin is published
+through Telvine, the same cases can pair with privacy-safe dashboard events so
+teams can measure the plugin product across harnesses, see where it errors, and
+identify which checkpoints need better eval coverage.
+
+Use events such as `skill.invoked`, `skill.completed`, and `skill.error` with
+metadata like skill name, plugin version, checkpoint name, and eval case id. Do
+not send prompts, recordings, file contents, connector payloads, tool arguments,
+or model outputs.
+
 ## License
 
 MIT
